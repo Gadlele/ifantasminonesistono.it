@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FANTASMI · Contatti</title>
+<meta name="claude:search" content="Pagina Contatti della band FANTASMI: un modulo con nome, email, motivo e messaggio per concerti, stampa o altro, su una foto notturna in bianco e nero di un palazzo dove un alone di luce rivela una figura alla finestra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="stage" id="st" aria-hidden="true">
+<img src="img/palazzo.jpg" alt="">
+<img class="reveal" id="rv" src="img/palazzo-fantasma.jpg" alt="">
+<div class="halo" id="ha"></div>
+<div class="shade"></div>
+</div>
+<header>
+<p class="logo"><a href="index.html">FANTASMI</a></p>
+<nav aria-label="Sezioni"><a href="musica.html">Musica</a><a href="contatti.html" aria-current="page">Contatti</a></nav>
+</header>
+<main><section class="pane">
+<h2>Contatti</h2>
+<p>Concerti, stampa, collaborazioni o solo un saluto: scrivici e ti rispondiamo.</p>
+<form id="f" novalidate>
+<div class="row">
+<label for="fn">Nome<input id="fn" name="name" autocomplete="name" required></label>
+<label for="fe">Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
+</div>
+<label for="fs">Motivo<select id="fs" name="subject"><option>Concerti e booking</option><option>Stampa</option><option>Collaborazioni</option><option>Altro</option></select></label>
+<label for="fm">Messaggio<textarea id="fm" name="message" required></textarea></label>
+<label class="trap" aria-hidden="true">Non compilare<input type="checkbox" name="botcheck" tabindex="-1"></label>
+<div><button class="btn" id="fb" type="submit">Invia</button></div>
+<p class="status" id="fst" role="status"></p>
+</form>
+</section></main>
+<script src="fx.js"></script>
+<script>
+{
+const KEY='';
+const f=document.getElementById('f'),b=document.getElementById('fb'),s=document.getElementById('fst');
+const say=(t,err)=>{s.textContent=t;s.classList.toggle('err',!!err)};
+f.addEventListener('submit',async e=>{
+e.preventDefault();
+if(!f.elements.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())||!f.message.value.trim()){say('Scrivi nome, un indirizzo email valido e il messaggio.',true);return}
+if(f.botcheck.checked)return;
+if(!KEY){say('Il modulo non è ancora collegato: il messaggio non è stato inviato.',true);return}
+b.disabled=true;say('Invio in corso…');
+try{
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,from_name:'Sito FANTASMI',subject:'Sito FANTASMI: '+f.subject.value,name:f.elements.name.value.trim(),email:f.email.value.trim(),message:f.message.value.trim()})});
+const j=await r.json();
+if(j.success){f.reset();say('Messaggio inviato. Grazie!')}else say('Invio non riuscito, riprova più tardi.',true);
+}catch(err){say('Invio non riuscito, controlla la connessione e riprova.',true)}
+b.disabled=false;
+});
+}
+</script>
+</body>
+</html>

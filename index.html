@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FANTASMI</title>
+<meta name="claude:search" content="Home page della band FANTASMI: una foto in bianco e nero di un palazzo di notte con una finestra illuminata. Muovendo il mouse o il dito, un alone di luce rivela una seconda foto in cui dietro la tenda compare una figura, e cancella la parte del nome su cui passa. Sito band minimale, effetto reveal, torcia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage" id="st" aria-hidden="true">
+<img src="img/vuota.jpg" alt="">
+<img class="reveal" id="rv" src="img/fantasma.jpg" alt="">
+<div class="halo" id="ha"></div>
+<div class="shade"></div>
+</div>
+<header>
+<h1 class="logo"><a href="index.html">FANTASMI</a></h1>
+<nav aria-label="Sezioni"><a href="musica.html">Musica</a><a href="contatti.html">Contatti</a></nav>
+</header>
+<p class="hint" id="hint">Illumina la finestra</p>
+<script src="fx.js"></script>
+
+</body>
+</html>

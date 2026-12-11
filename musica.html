@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FANTASMI · Musica</title>
+<meta name="claude:search" content="Pagina Musica della band FANTASMI: le uscite della band dal 2015 al 2026, ciascuna con i link alle piattaforme, su una foto notturna in bianco e nero di un palazzo dove un alone di luce rivela una figura alla finestra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="stage" id="st" aria-hidden="true">
+<img src="img/strada.jpg" alt="">
+<img class="reveal" id="rv" src="img/strada-fantasma.jpg" alt="">
+<div class="halo" id="ha"></div>
+<div class="shade"></div>
+</div>
+<header>
+<p class="logo"><a href="index.html">FANTASMI</a></p>
+<nav aria-label="Sezioni"><a href="musica.html" aria-current="page">Musica</a><a href="contatti.html">Contatti</a></nav>
+</header>
+<main><section class="pane wide">
+<h2>Musica</h2>
+<p>Le nostre uscite, dalla più recente.</p>
+<ol class="rels" id="rels"></ol>
+<div class="player" id="pl" hidden></div>
+<a class="btn" href="https://open.spotify.com/artist/6i8DWh1wpX9lfxbBMwOS7h" target="_blank" rel="noopener">Tutto su Spotify</a>
+</section></main>
+<script src="fx.js"></script>
+<script>
+{
+const rels=[
+{t:'Correre',k:'Singolo',y:2026,l:{Spotify:'https://open.spotify.com/album/6SLMwhbBmqde698JnDIpy3'}},
+{t:'Sala Giochi',k:'Singolo',y:2024,l:{Spotify:'https://open.spotify.com/album/2Js3LX18sRMJOp1oHEmC17'}},
+{t:'Città Invisibili',k:'EP',y:2024,l:{Spotify:'https://open.spotify.com/album/5jiVx838evdhUghlPMj0ab'}},
+{t:'Milano',k:'Singolo',y:2020,l:{Spotify:'https://open.spotify.com/album/5uJgP1Q5P6lXFtEU3U7jJ4'}},
+{t:'Fantasmi',k:'Album',y:2015,l:{Spotify:'https://open.spotify.com/album/2aKpGUEk1BouHoP3rBGGPU'}}
+];
+document.getElementById('rels').innerHTML=rels.map(r=>`<li><span class="yr">${r.y}</span><div class="rt"><h3>${r.t}</h3><span>${r.k}</span></div><div class="pf">${Object.entries(r.l).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></li>`).join('');
+}
+{
+const pl=document.getElementById('pl');
+if(location.protocol==='https:'&&!/claude/.test(location.hostname)){
+const f=document.createElement('iframe');f.title='FANTASMI su Spotify';f.loading='lazy';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+f.src='https://open.spotify.com/embed/artist/6i8DWh1wpX9lfxbBMwOS7h?theme=0';pl.append(f);pl.hidden=false}
+}
+</script>
+
+</body>
+</html>
