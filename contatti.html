@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FANTASMI · Contatti</title>
-<meta name="claude:search" content="Pagina Contatti della band FANTASMI: un modulo con nome, email, motivo e messaggio per concerti, stampa o altro, su una foto notturna in bianco e nero di un palazzo dove un alone di luce rivela una figura alla finestra.">
+<meta name="claude:search" content="Pagina Contatti della band FANTASMI: un modulo con nome, email facoltativa e messaggio per concerti, stampa o altro, su una foto notturna in bianco e nero di un palazzo dove un alone di luce rivela una figura alla finestra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
@@ -27,9 +27,8 @@
 <form id="f" novalidate>
 <div class="row">
 <label for="fn">Nome<input id="fn" name="name" autocomplete="name" required></label>
-<label for="fe">Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
+<label for="fe"><span>Email <span class="opt">(facoltativa)</span></span><input id="fe" name="email" type="email" autocomplete="email"></label>
 </div>
-<label for="fs">Motivo<select id="fs" name="subject"><option>Concerti e booking</option><option>Stampa</option><option>Collaborazioni</option><option>Altro</option></select></label>
 <label for="fm">Messaggio<textarea id="fm" name="message" required></textarea></label>
 <label class="trap" aria-hidden="true">Non compilare<input type="checkbox" name="botcheck" tabindex="-1"></label>
 <div><button class="btn" id="fb" type="submit">Invia</button></div>
@@ -44,12 +43,14 @@ const f=document.getElementById('f'),b=document.getElementById('fb'),s=document.
 const say=(t,err)=>{s.textContent=t;s.classList.toggle('err',!!err)};
 f.addEventListener('submit',async e=>{
 e.preventDefault();
-if(!f.elements.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())||!f.message.value.trim()){say('Scrivi nome, un indirizzo email valido e il messaggio.',true);return}
+const em=f.email.value.trim();
+if(!f.elements.name.value.trim()||!f.message.value.trim()){say('Scrivi il tuo nome e il messaggio.',true);return}
+if(em&&!/^\S+@\S+\.\S+$/.test(em)){say('L’indirizzo email non sembra valido: correggilo o lascia il campo vuoto.',true);return}
 if(f.botcheck.checked)return;
 if(!KEY){say('Il modulo non è ancora collegato: il messaggio non è stato inviato.',true);return}
 b.disabled=true;say('Invio in corso…');
 try{
-const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,from_name:'Sito FANTASMI',subject:'Sito FANTASMI: '+f.subject.value,name:f.elements.name.value.trim(),email:f.email.value.trim(),message:f.message.value.trim()})});
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,from_name:'Sito FANTASMI',subject:'Sito FANTASMI: nuovo messaggio',name:f.elements.name.value.trim(),...(em?{email:em}:{}),message:f.message.value.trim()})});
 const j=await r.json();
 if(j.success){f.reset();say('Messaggio inviato. Grazie!')}else say('Invio non riuscito, riprova più tardi.',true);
 }catch(err){say('Invio non riuscito, controlla la connessione e riprova.',true)}
